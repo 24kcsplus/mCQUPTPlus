@@ -3,6 +3,7 @@
 package com.nichoyonk.mcqupt.plus.ui.activity
 
 import android.content.ComponentName
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Typeface
 import android.os.Bundle
@@ -39,10 +40,11 @@ import com.highcapable.hikage.widget.androidx.core.widget.NestedScrollView
 import com.highcapable.hikage.widget.com.nichoyonk.mcqupt.plus.ui.view.MaterialSwitch
 import com.highcapable.yukihookapi.YukiHookAPI
 import android.R as Android_R
+import androidx.core.net.toUri
 
 class MainActivity : AppViewsActivity() {
 
-    private val homeComponent by lazy { ComponentName(packageName, "${BuildConfig.APPLICATION_ID}.Home") } 
+    private val homeComponent by lazy { ComponentName(packageName, "${BuildConfig.APPLICATION_ID}.Home") }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,8 +92,11 @@ class MainActivity : AppViewsActivity() {
                         setImageResource(R.mipmap.ic_github)
                         imageTintList = stateColorResource(R.color.colorTextGray)
                         setOnClickListener {
-                            // Do something, e.g., open GitHub page
-                            // 做点什么，比如打开 GitHub 页面
+                            // 打开 Github 页面
+                            val intent =
+                                Intent(Intent.ACTION_VIEW,
+                                    "https://github.com/24kcsplus/mCQUPTPlus".toUri())
+                            startActivity(intent)
                         }
                     }
                 }
@@ -128,10 +133,10 @@ class MainActivity : AppViewsActivity() {
                         }
                     ) {
                         TextView(
-                            lparams = LayoutParams { 
+                            lparams = LayoutParams {
                                 bottomMargin = 5.dp
                             }
-                        ) { 
+                        ) {
                             isSingleLine = true
                             ellipsize = TextUtils.TruncateAt.END
                             textColor = colorResource(R.color.white)
@@ -148,7 +153,7 @@ class MainActivity : AppViewsActivity() {
                             init = {
                                 gravity = Gravity.CENTER or Gravity.START
                             }
-                        ) { 
+                        ) {
                             TextView {
                                 alpha = 0.8f
                                 isSingleLine = true
@@ -158,7 +163,7 @@ class MainActivity : AppViewsActivity() {
                                 text = stringResource(R.string.module_version, BuildConfig.VERSION_NAME)
                             }
                             TextView(
-                                lparams = LayoutParams { 
+                                lparams = LayoutParams {
                                     leftMargin = 5.dp
                                 }
                             ) {
@@ -172,18 +177,6 @@ class MainActivity : AppViewsActivity() {
                             }
                         }
                         TextView {
-                            alpha = 0.8f
-                            isSingleLine = true
-                            ellipsize = TextUtils.TruncateAt.END
-                            textColor = colorResource(R.color.white)
-                            textSize = 13f
-                            text = "- Your custom text here -"
-                        }
-                        TextView(
-                            lparams = LayoutParams { 
-                                topMargin = 5.dp
-                            }
-                        ) {
                             alpha = 0.6f
                             isSingleLine = true
                             ellipsize = TextUtils.TruncateAt.END
