@@ -19,6 +19,6 @@ class HookEntry : IYukiHookXposedInit {
     }
 
     override fun onHook() = encase {
-        loadApp(isExcludeSelf = true, CurrentPageHooker, StuLessonBeanHooker)
+        loadApp(isExcludeSelf = true, ToastHooker, CurrentPageHooker, StuLessonBeanHooker)
     }
 }
