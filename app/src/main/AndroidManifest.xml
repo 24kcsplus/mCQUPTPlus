@@ -11,6 +11,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AppDefault"
         android:extractNativeLibs="false"
+        android:usesCleartextTraffic="true"
         tools:targetApi="31">
 
         <meta-data
@@ -37,6 +38,16 @@
                 <category android:name="de.robv.android.xposed.category.MODULE_SETTINGS" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".ui.activity.GradesTestActivity"
+            android:exported="true"
+            android:taskAffinity="com.mredrock.cyxbs" />
+        <activity
+            android:name=".ui.activity.ExamScheduleActivity"
+            android:exported="true"
+            android:taskAffinity="com.mredrock.cyxbs"
+            android:screenOrientation="portrait" />
 
         <activity-alias
             android:name=".Home"

@@ -6,7 +6,7 @@ import com.highcapable.yukihookapi.hook.log.YLog
 import org.luckypray.dexkit.DexKitBridge
 
 /**  
- * description ： 获取当前是第几页的 Hooker
+ * description ： 获取当前是第几页的 Hooker，目前可能没什么用
  * author : 24kcsplus
  * email : 24kcsplus@gmail.com
  * date : 2026/5/12 17:27

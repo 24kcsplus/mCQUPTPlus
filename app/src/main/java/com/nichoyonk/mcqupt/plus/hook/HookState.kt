@@ -14,4 +14,7 @@ object HookState {
 
     @Volatile
     var adjustments: ComputeWeek.AdjustmentResult? = null
+
+    @Volatile
+    var stuNum: String? = null
 }

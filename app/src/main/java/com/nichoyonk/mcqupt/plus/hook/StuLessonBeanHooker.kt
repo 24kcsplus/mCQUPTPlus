@@ -36,6 +36,7 @@ object StuLessonBeanHooker : YukiBaseHooker() {
                     val stuNum = bean?.asResolver()?.firstField {
                         name = "stuNum"
                     }?.get() as String
+                    HookState.stuNum = stuNum
 
                     if (HookState.adjustments == null) {
                         HookState.adjustments = ComputeWeek().getAdjustments(stuNum)
@@ -56,6 +57,14 @@ object StuLessonBeanHooker : YukiBaseHooker() {
                     }
                     val itemClasses = dataField.get() as List<*>
                     val clonesToAdd = mutableListOf<Any>()
+                    val templateLesson = itemClasses.firstOrNull()
+
+                    // 拉取考试安排并注入
+                    runCatching {
+                        ExamInjector.injectExams(stuNum, templateLesson, appClassLoader, clonesToAdd)
+                    }.onFailure {
+                        YLog.error("考试数据注入失败", it)
+                    }
 
                     itemClasses.forEach { lesson ->
                         val course = lesson?.asResolver()?.firstField {
@@ -87,7 +96,7 @@ object StuLessonBeanHooker : YukiBaseHooker() {
                             originalPair.first in currentWeekList && originalPair.second == lessonHashDay
                         }.values
                         if (courseToMakeup.isNotEmpty()) {
-                            val clone = deepCopy(lesson)
+                            val clone = ExamInjector.deepCopy(lesson, appClassLoader)
                             val makeupWeek = courseToMakeup.first().first
                             val makeupHashDay = courseToMakeup.first().second
                             val cloneWeekField = clone.asResolver().firstField {
@@ -122,15 +131,4 @@ object StuLessonBeanHooker : YukiBaseHooker() {
         }
     }
 
-    private fun deepCopy(obj: Any, classLoader: ClassLoader? = appClassLoader): Any {
-        val baos = java.io.ByteArrayOutputStream()
-        java.io.ObjectOutputStream(baos).use { it.writeObject(obj) }
-        val bais = java.io.ByteArrayInputStream(baos.toByteArray())
-        val ois = object : java.io.ObjectInputStream(bais) {
-            override fun resolveClass(desc: java.io.ObjectStreamClass): Class<*> {
-                return Class.forName(desc.name, false, classLoader)
-            }
-        }
-        return ois.readObject()
-    }
 }
